@@ -113,3 +113,11 @@ Wiki: [Rig and Pose a Character](Workflow-Rig-and-Pose-a-Character)
 ### Wireframe
 
 - A mesh's wireframe wipes in across it when the mesh first appears, also on a first visit, where the lines used to appear all at once while their shader compiled.
+
+## Fixes after release
+
+### 0.17.506.1
+
+Released 2026-11-21.
+
+- The version in **About** opens this release's changelog on the Kelcite wiki on GitHub.
