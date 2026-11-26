@@ -3,10 +3,11 @@
 # Changelog
 
 <details open>
-<summary><b>0.17</b> · 12 releases · 2026-11-04 to 2026-11-21</summary>
+<summary><b>0.17</b> · 13 releases · 2026-11-04 to 2026-11-26</summary>
 
 | Release | Type | Date | Highlights |
 |---|---|---|---|
+| [0.17.597](Changelog-0.17.597) | Feature | 2026-11-26 | Trace Edge snap and Smoothing, Clay Shadow blur, Regularize on displaced clay, faster Bake and viewport, Move Surface below |
 | [0.17.506](Changelog-0.17.506) | Feature | 2026-11-21 | Clone and Convert to clone, BCC Tetrahedra, Refine's Regularize and Remesh, Add Loft from SVG and text; Clay Loft held back |
 | [0.17.413](Changelog-0.17.413) | Feature | 2026-11-15 | Documentation at kelcite.app/docs, linked from About |
 | [0.17.406](Changelog-0.17.406) | Feature | 2026-11-14 | Clay Loft, even Ruled Lofts, Bake with Destination, reworked About |
