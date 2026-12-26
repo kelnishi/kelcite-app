@@ -13,7 +13,6 @@ Wiki: [Sculpt with Clay](Workflow-Sculpt-with-Clay)
 - A **Layer** picked as a clay Boolean's tool cuts, joins or intersects with every clay body on that layer, as those bodies picked one by one do. A body on the layer that is the clay itself, or uses it as a tool, is left out, and the Boolean card names it.
 - Clay in the viewport has the same surface as the mesh **Bake** makes from it and as an exported file, so a body reads the same before and after Bake. The viewport's clay is a little glossier than before; baked and exported clay is unchanged.
 - Clay made from a mesh, with no modifier that reshapes it, shows its mesh's own color, roughness and metalness in the viewport, so a glossy, matte or colored mesh looks the same as clay as it does after **Bake** and in an exported file. The Inspector's color swatch sets the mesh's color too.
-  ![A green mesh, the clay made from it on the previous build in another color, and the same clay now in the mesh's green](images/changelog/0.18.6/mesh-clay-colored-source-mesh-dev-branch.png)
 
 ### Profile
 
@@ -29,7 +28,6 @@ Wiki: [Sculpt with Clay](Workflow-Sculpt-with-Clay)
 ### Displacement
 
 - Bake's GPU meshing no longer leaves a fine grain over the relief of a displaced clay body whose field reaches tens of millimeters from its own origin. The relief keeps its shape: 74% fewer vertices land more than 0.05 mm off a 36 mm ball's surface, and the largest miss falls from 0.21 mm to 0.14 mm.
-  ![A triplanar-displaced clay ball of radius 18 baked with Bake's defaults, without the grain dev left on it](images/changelog/0.18.6/disp-normal-r18-branch.png)
 
 ## Loft
 
@@ -95,7 +93,7 @@ Wiki: [Modifiers](Tool-Modifiers)
 Wiki: [Bake an SDF to a Mesh](Workflow-Bake-an-SDF-to-a-Mesh)
 
 - **Decimate** keeps fine grooves on GPU dual contouring: vertices on creases and corners stay where they are, so a narrow slot keeps its lips. Decimate's row on the Bake card turns this off with **Lock**.
-  ![The Bake card's Decimate row with Lock, Ceiling and Quality](images/changelog/0.18.6/bake-card-decimate-light.png)
+  ![The Bake card's Decimate row with Lock, Ceiling and Quality](images/changelog/0.18.6/bake-card-decimate.png)
 - Decimated flats keep well-shaped triangles: no collapse leaves a triangle with an angle under 15°. Decimate's row turns this off with **Quality**.
 - **Ceiling**, on Decimate's row, refuses any collapse that would move the surface more than 0.15 of a cell from the shape. It is off to start.
 - Bake's Loft row has the same Rings, Walls and Across rows, starting from the Loft card's values. A change there applies to that bake alone, and the Loft draws at it while Bake is open, so the body shown is the body baked.
@@ -111,7 +109,7 @@ Wiki: [Bake an SDF to a Mesh](Workflow-Bake-an-SDF-to-a-Mesh)
 - GPU dual contouring numbers a mesh's vertices and triangles the same way on every Bake, so baking the same clay twice gives the same mesh, word for word.
 - GPU dual contouring gives the same mesh on every bake of clay with a stepped displacement map, and settles every corner there: its table of corner points no longer fills on bodies where most vertices are corners.
 - Dual contouring, on the GPU and the CPU, no longer turns triangles over beside the corners of a body baked at coarse cells: an icosahedron had up to 13 such triangles from 1.4 to 3 mm cells, and now has none.
-  ![GPU dual contouring's icosahedron at a 3 mm cell, seen down a corner, with no triangle turned over](images/changelog/0.18.6/icosahedron-3mm-gpu-branch.png)
+  ![GPU dual contouring's icosahedron at a 3 mm cell, with straight ridges and no triangle turned over](images/changelog/0.18.6/icosahedron-3mm.png)
 - Dual contouring leaves no vertex that no triangle uses, so a baked solid with sharp corners passes the mesh analysis and opens in Split without a repair, on the GPU and the CPU.
 - Baking a decal in Wrap, Spherical or Cylindrical projection uses the layout its preview already worked out, instead of working it out again, which took about a minute on a 1M-triangle mesh.
 - GPU dual contouring treats a corner vertex sent back onto its crease as a vertex of that crease, so the passes after it merge the thin triangles it leaves along the ridge.
@@ -119,7 +117,7 @@ Wiki: [Bake an SDF to a Mesh](Workflow-Bake-an-SDF-to-a-Mesh)
 - **Decimate** on the GPU keeps the mesh manifold: it skips any collapse that would put an edge on three or more triangles. On a nested smooth difference at depth 8 the decimated mesh went from 1,280 such edges to none, at about the same triangle count.
 - GPU dual contouring sends a corner vertex back onto the crease through its cell, as the CPU does, where it reached past its cell to a corner another vertex holds, so the ridges beside the corner keep a vertex on their line.
 - Dual contouring, on the GPU and the CPU, no longer leaves dents beside the corners of a body baked at coarse cells, which Regularize made deeper: an icosahedron at Bake's 1000-triangle target had up to 0.5 mm dents one cell from a corner, and now has none. Short slivers along its edges are merged on the GPU as on the CPU.
-  ![GPU dual contouring's icosahedron with Regularize at a 5.5 mm cell, seen down a corner, with an even tiling and no dent](images/changelog/0.18.6/icosahedron-5-5mm-branch-light.png)
+  ![GPU dual contouring's icosahedron with Regularize at a 5.5 mm cell, with an even tiling and no dent](images/changelog/0.18.6/icosahedron-5-5mm.png)
 - GPU dual contouring keeps every ridge straight into a corner where several mesh cells reach that corner, as on a 66.5 mm icosahedron at Bake's 1000-triangle target: the corner gets one vertex with a triangle edge along each ridge, so no triangle cuts across two ridges beside it.
 - Clay made from a mesh gets a Collapse ridges pass for GPU dual contouring, on to start: two vertices on one ridge at a corner merge into one, so no sliver triangle stays between them.
 - The result line says how many corners could not be merged, when the mesher leaves any.
@@ -153,7 +151,7 @@ Wiki: [Construction and Rigging](Tool-Construction-and-Rigging#trace)
 - A Trace's snapped edge path draws in the construction blue instead of green.
 - A closed Trace whose points sit on the middles of mesh edges, such as one around a thin tube, closes for Split more often: the cut no longer runs along an edge to a corner the Trace never reaches.
 - A Trace that runs along a body's edge draws as a straight line of its full width, selected or not, instead of a thinner line with a tick at each of its points.
-  ![A selected Trace along a cube's top edge, before with a tick at each point and after as one full-width line](images/changelog/0.18.6/trace-edge-selected-light-before-after.png)
+  ![A selected Trace along a cube's top edges, one full-width line](images/changelog/0.18.6/trace-edge-selected-light.png)
 - When several new traces are accepted at once, each new Trace keeps the smoothing settings of the trace it came from, and the mesh splits only along the traces marked **Split mesh on apply**.
 - A face-group boundary removed from the Trace tool's list stays removed when another face group is picked, and the new face group's boundary comes out whole. The other boundaries keep the settings they were given.
 - A piece of an existing Trace removed from the Trace tool's list stays out when you accept: the Trace's other pieces are written in its place without it, and picking another face group doesn't bring it back.
@@ -171,7 +169,7 @@ Wiki: [Construction and Rigging](Tool-Construction-and-Rigging)
 Wiki: [Surface and Refine](Tool-Surface-and-Refine)
 
 - On Windows, the crease lines drawn while Crack's angle is dragged no longer break into dashes where the faces they border hid them.
-  ![Crack's crease lines on a faceted sphere on Windows, dashed before and continuous after](images/changelog/0.18.6/crease-lines-windows-dark-before-after.png)
+  ![Crack's continuous crease lines on a faceted sphere on Windows](images/changelog/0.18.6/crease-lines-light.png)
 
 ### Scribe
 
@@ -204,7 +202,7 @@ Wiki: [Paint Decals and Texture Maps](Workflow-Paint-Decals-and-Texture-Maps)
 - The Undo and Redo tooltips and history menus show when each edit was made, such as "Undo Paste 1m ago", or "just now" under a minute, in the interface language. A time stays with its step through Undo and Redo and a reload, and updates each minute while it is on screen.
   ![The Undo history menu listing each edit with its age, from just now to 4d ago](images/changelog/0.18.6/undo-menu-light.png)
 - The new **History** panel (⇧⌘H, or **Show history** in the Undo menu) lists every step you can undo or redo, with when each was made. A run of many edits shows as one row with its step count; open it to see each step and show the scene as it was after one, read-only, then press Esc or **Latest** to return. While a step is shown, edits wait, ⌘Z and ⇧⌘Z move one step inside the run, and the session is not saved. On a phone the touch bar's buttons are 44 px, a button names the next undo and when, and History is a full-screen page with a step bar over the scene.
-  ![The History panel with the Zoetrope run expanded and step 3 shown on the scene](images/changelog/0.18.6/history-step-light.png)
+  ![The History panel listing each edit, with an earlier step shown on the scene](images/changelog/0.18.6/history-step-light.png)
 - One drag of a slider or scrub field undoes in one step, however slowly the model updates while it moves. Two drags of the same setting undo separately, even back to back.
 
 ## Files and the tour
@@ -223,10 +221,10 @@ Wiki: [Getting Started](Workflow-Getting-Started#the-demo-tour)
   ![A clay sphere (left) and a mesh sphere (right) of the same color, lit alike](images/changelog/0.18.6/clay-left-mesh-right-light-studio-e1.png)
 - Clay bodies with a smooth displacement map compile their shaders faster on Windows.
 - The wireframe drawn over a body no longer breaks into gaps along its edges, most visibly in the dark theme and on Windows. A partly covered pixel now darkens as much as it does for any other line.
-  ![The dark theme's wireframe on a 240k-triangle body on Windows, gapped before and continuous after](images/changelog/0.18.6/shader-wire-dark-before-after.png)
+  ![Unbroken wireframe edges on a 240k-triangle body on Windows](images/changelog/0.18.6/wireframe-shader-light.png)
 - **Refine** on hundreds of selected parts redraws only the part whose preview lands, and no longer drops frames or leaves the contact shadow and the preview's density lines stale while the previews arrive.
 - On Windows, wireframe lines drawn as a separate pass (the face-group overlay, an Extrude's kept part, a posed mesh) no longer show as dashes where the body's own surface hid them.
-  ![The line-pass wireframe on a 240k-triangle body on Windows, dashed before and continuous after](images/changelog/0.18.6/line-pass-light-before-after.png)
+  ![The line-pass wireframe on a 240k-triangle body on Windows, continuous](images/changelog/0.18.6/wireframe-overlay-light.png)
 - Orbiting the view no longer redraws the interface for each Wire label and the grid's scale labels, so orbiting a scene with Wires costs less per frame.
 - Pressing and releasing the Move gizmo no longer redraws every mesh in the scene, only the one being moved, so a Move drag in a scene of many parts starts and ends without a pause.
 - Deleting a Wire, an image or an SVG now frees the graphics memory it used. Before, each deleted Wire kept its material on the GPU until the page was reloaded.
