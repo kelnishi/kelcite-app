@@ -3,6 +3,15 @@
 # Changelog
 
 <details open>
+<summary><b>0.18</b> · 1 release · 2026-12-24</summary>
+
+| Release | Type | Date | Highlights |
+|---|---|---|---|
+| [0.18.6](Changelog-0.18.6) | Feature | 2026-12-24 | Folded Lofts bake solid, Bake passes and Decimate Lock, History panel, Layers as Boolean tools, shared mesh and clay lighting |
+
+</details>
+
+<details>
 <summary><b>0.17</b> · 13 releases · 2026-11-04 to 2026-11-26</summary>
 
 | Release | Type | Date | Highlights |
